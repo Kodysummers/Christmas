@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 350">
+ <defs>
+ <radialGradient id="glass" cx=".34" cy=".24" r=".82">
+ <stop stop-color="#86ceb1"/><stop offset=".36" stop-color="#16776b"/><stop offset=".85" stop-color="#064338"/><stop offset=".95" stop-color="#05252b"/><stop offset="1" stop-color="#16776b"/></radialGradient>
+ <linearGradient id="brass"><stop stop-color="#825122"/><stop offset=".28" stop-color="#ffe29b"/><stop offset=".56" stop-color="#ba773a"/><stop offset=".8" stop-color="#fedb87"/><stop offset="1" stop-color="#70441a"/></linearGradient>
+ <clipPath id="body"><path d="M150 56C151 101 45 115 45 185C45 253 131 258 150 337C169 258 255 253 255 185C255 115 149 101 150 56Z"/></clipPath>
+ </defs>
+ <g fill="none" stroke="#ffe1a1" stroke-width="2"><path d="M150 0v37"/><circle cx="150" cy="36" r="9"/></g>
+ <path d="M150 56C151 101 45 115 45 185C45 253 131 258 150 337C169 258 255 253 255 185C255 115 149 101 150 56Z" fill="url(#glass)" stroke="#ffd597" stroke-width="1.6"/>
+ <g clip-path="url(#body)" fill="none" stroke="#ffdf9f">
+ <path d="M64 104 Q150 155 236 104 M63 273Q150 222 237 273" stroke-width="1"/><path d="M64 111 Q150 161 236 111 M63 266Q150 216 237 266" stroke-width="1"/><path d="M64 118 Q150 167 236 118 M63 259Q150 210 237 259" stroke-width="3"/><path d="M64 125 Q150 173 236 125 M63 252Q150 204 237 252" stroke-width="1"/><path d="M64 132 Q150 179 236 132 M63 245Q150 198 237 245" stroke-width="1"/><path d="M69 170Q80 144 104 131" stroke="white" opacity=".26" stroke-width="9" stroke-linecap="round"/><path transform="translate(150 111)" d="M0-13L2-2 9 0 2 2 0 13-2 2-9 0-2-2Z" fill="#fff4bd"/><path transform="translate(150 270)" d="M0-13L2-2 9 0 2 2 0 13-2 2-9 0-2-2Z" fill="#fff4bd"/><path transform="translate(74 186)" d="M0-13L2-2 9 0 2 2 0 13-2 2-9 0-2-2Z" fill="#fff4bd"/><path transform="translate(226 186)" d="M0-13L2-2 9 0 2 2 0 13-2 2-9 0-2-2Z" fill="#fff4bd"/></g>
+ <path d="M131 40h38l4 23-8-4-6 4-9-4-9 4-6-4-8 4Z" fill="url(#brass)" stroke="#eabb71"/>
+ <path d="M132 45h36" stroke="#754222"/>
+ </svg>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Summers Family Christmas</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="photos.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body class="home">
+<header></header>
+<main>
+  <!-- Both ornaments are links. Their artwork is separate from the text. -->
+  <div class="greeting">
+    <h1><i>Merry</i> Christmas</h1>
+    <div class="ornaments">
+      <a href="gallery.html"><span>Family Photo<br>Gallery</span></a>
+      <a href="letters.html"><span>Letters</span></a>
+    </div>
+  </div>
+  <!-- Swipe, tap the arrows, or open a photo. -->
+  <section aria-label="Featured photos">
+    <button class="prev" aria-label="Previous photos">‹</button>
+    <div id="slider" tabindex="0" role="region" aria-label="Scroll through family photos"></div>
+    <button class="next" aria-label="Next photos">›</button>
+  </section>
+</main>
+<footer>With love, Kody</footer>
+</body></html>

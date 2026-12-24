@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 350">
+ <defs>
+ <radialGradient id="glass" cx=".34" cy=".24" r=".82">
+ <stop stop-color="#f78267"/><stop offset=".36" stop-color="#bc2837"/><stop offset=".85" stop-color="#65102b"/><stop offset=".95" stop-color="#350c1d"/><stop offset="1" stop-color="#bc2837"/></radialGradient>
+ <linearGradient id="brass"><stop stop-color="#825122"/><stop offset=".28" stop-color="#ffe29b"/><stop offset=".56" stop-color="#ba773a"/><stop offset=".8" stop-color="#fedb87"/><stop offset="1" stop-color="#70441a"/></linearGradient>
+ <clipPath id="body"><path d="M150 56a132 132 0 1 0 .01 0Z"/></clipPath>
+ </defs>
+ <g fill="none" stroke="#ffe1a1" stroke-width="2"><path d="M150 0v37"/><circle cx="150" cy="36" r="9"/></g>
+ <path d="M150 56a132 132 0 1 0 .01 0Z" fill="url(#glass)" stroke="#ffd597" stroke-width="1.6"/>
+ <g clip-path="url(#body)" fill="none" stroke="#ffdf9f">
+ <path d="M15 88Q150 151 285 88M15 285Q150 222 285 285" stroke-width="4"/>
+  <path d="M15 97Q150 160 285 97M15 276Q150 213 285 276" stroke-dasharray="1 7" stroke-linecap="round" stroke-width="3"/><path d="M42 77.95085066162571l6 9-6 9-6-9z M42 295.04914933837426l6-9-6-9-6 9z" fill="#ffda92"/><path d="M66 86.66162570888469l6 9-6 9-6-9z M66 286.3383742911153l6-9-6-9-6 9z" fill="#ffda92"/><path d="M90 93.19470699432893l6 9-6 9-6-9z M90 279.80529300567105l6-9-6-9-6 9z" fill="#ffda92"/><path d="M114 97.55009451795841l6 9-6 9-6-9z M114 275.4499054820416l6-9-6-9-6 9z" fill="#ffda92"/><path d="M138 99.72778827977315l6 9-6 9-6-9z M138 273.27221172022684l6-9-6-9-6 9z" fill="#ffda92"/><path d="M162 99.72778827977315l6 9-6 9-6-9z M162 273.27221172022684l6-9-6-9-6 9z" fill="#ffda92"/><path d="M186 97.55009451795841l6 9-6 9-6-9z M186 275.4499054820416l6-9-6-9-6 9z" fill="#ffda92"/><path d="M210 93.19470699432893l6 9-6 9-6-9z M210 279.80529300567105l6-9-6-9-6 9z" fill="#ffda92"/><path d="M234 86.66162570888469l6 9-6 9-6-9z M234 286.3383742911153l6-9-6-9-6 9z" fill="#ffda92"/><path d="M258 77.95085066162571l6 9-6 9-6-9z M258 295.04914933837426l6-9-6-9-6 9z" fill="#ffda92"/><path d="M42 153Q57 108 95 89" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".26"/><path transform="translate(42 190)" d="M0-13L2-2 9 0 2 2 0 13-2 2-9 0-2-2Z" fill="#fff4bd"/><path transform="translate(258 190)" d="M0-13L2-2 9 0 2 2 0 13-2 2-9 0-2-2Z" fill="#fff4bd"/><path transform="translate(150 291)" d="M0-13L2-2 9 0 2 2 0 13-2 2-9 0-2-2Z" fill="#fff4bd"/><path transform="translate(150 81)" d="M0-13L2-2 9 0 2 2 0 13-2 2-9 0-2-2Z" fill="#fff4bd"/></g>
+ <path d="M131 40h38l4 23-8-4-6 4-9-4-9 4-6-4-8 4Z" fill="url(#brass)" stroke="#eabb71"/>
+ <path d="M132 45h36" stroke="#754222"/>
+ </svg>

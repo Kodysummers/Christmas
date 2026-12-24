@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" width="600" height="440">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#173854"/><stop offset=".65" stop-color="#ffb890"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<path id="pine" d="M0 0l-18 45 9-3-21 43 13-4-24 48h82L17 81l13 4-21-43 9 3Z"/>
+<pattern id="dust" width="113" height="77" patternUnits="userSpaceOnUse"><path fill="#fff" d="M20 12h3v3h-3zM84 51h2v2h-2zM43 60h4v4h-4z"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0h600v440H0z"/>
+<circle cx="387" cy="120" r="54" fill="#fff4d8"/>
+<path fill="#658098" d="M0 240L185 85l115 120 44-31 48 29L512 98l88 90v200H0"/>
+<path fill="#fff" d="M98 158l87-73 73 76-72-42-17 25-9-13zm350-4 64-56 55 56-50-29-11 15-7-12z"/>
+<path fill="#26415a" d="M0 180Q270 341 600 182v240H0"/>
+<path fill="#d1e6f1" d="M0 290Q260 350 600 237v203H0"/>
+<path fill="#873832" d="M237 266l69-63 68 63v64H237z"/>
+<path stroke="white" stroke-width="14" fill="none" d="M222 272l84-74 82 74"/>
+<path fill="#ffcf69" d="M256 273h25v25h-25zm69 0h25v25h-25z"/>
+<path fill="#fff" d="M0 310Q450 378 600 282v158H0"/>
+<g fill="#102e40"><use href="#pine" transform="translate(88 108) scale(2.3)"/><use href="#pine" x="175" y="223"/><use href="#pine" transform="translate(495 114) scale(1.8)"/><use href="#pine" x="420" y="195"/></g>
+<path fill="url(#dust)" d="M0 0h600v440H0z"/>
+</svg>

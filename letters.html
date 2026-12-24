@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letters · A Summers Family Christmas</title>
+<link rel="stylesheet" href="style.css">
+
+<script defer src="app.js"></script>
+</head>
+<body class="letters">
+<header></header>
+<main>
+  <div class="post">
+    <small>Butte, Montana · December 2026</small>
+    <h1>Letters</h1>
+    <p>I wrote one for each of you. Find your name and use the password I tucked in your envelope.</p>
+    <em>Love, Kody</em>
+  </div>
+  <div id="mail"></div>
+</main>
+<!-- The password form is a surprise only. Anyone can read this source. -->
+<dialog id="letter">
+  <button class="close" aria-label="Close letter">×</button>
+  <form>
+    <h2></h2>
+    <label>Envelope password<br><input type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required></label>
+    <button class="unlock">Open my letter</button>
+    <p role="alert"></p>
+  </form>
+  <article hidden></article>
+</dialog>
+<!-- Edit the text between backticks. Leave a blank line between paragraphs.
+     The site adds "Dear [name]," automatically. -->
+<script>
+const letters = {
+  Nicole: {
+    password: "HunnyBunny",
+    closing: "Love,\nYour little brother, Kody",
+    message: `I've been thinking about what I wanted to say to you in this letter, and honestly, I don't think there are enough words to explain how much you mean to me.
+
+This year especially has reminded me how grateful I am to have you in my life. There were moments this year when I was genuinely terrified of losing you, and I don't think I've ever really told you how much that scared me. It puts a lot of things into perspective when you realize how quickly everything can change.
+
+You've experienced things in your life that I can't even begin to imagine, and I have so much admiration for you. I hope you know that you don't always have to be strong and that you're allowed to have days when things just suck.
+
+I also think it's hilarious that out of everyone in our family, you're the one who ended up becoming TikTok famous. I guess I'll have to settle for being the brother of a celebrity.
+
+But regardless of how many followers you have or how many people know your name, you'll always be my big sister. And that's a title that means more to me than anything else.
+
+I hope this next year is a little kinder to you. I hope it brings you better health, more happiness, more opportunities, and plenty of reasons to laugh. You deserve to experience so many wonderful things in this life.
+
+I'm incredibly grateful that we get to spend another Christmas together, and I hope we have many, many more.
+
+I love you more than I probably tell you.
+
+Merry Christmas, Nicole.`
+  },
+
+  Quin: {
+    password: "LordofThunder",
+    message: `I think sometimes when you live with someone and see them almost every day, you forget to tell them how much you appreciate having them around.
+
+I know you work some ridiculously long hours, and I don't think you give yourself enough credit for how hard you work. It's something I've always respected about you, even if I've never really said it out loud.
+
+I'm glad I have a brother who shares my love for Marvel and nerd stuff and who I can talk to about all the nerdy shit that other people probably couldn't care less about. It's the little things like that that I know I'll miss when we eventually go our separate ways and start building our own lives.
+
+I'm happy that you have Kayleen, and I hope the two of you continue to build something great together. I hope this next year brings you closer to everything you've been working toward and gives you a little more time to actually enjoy it.
+
+No matter how old we get or where we end up, I'll always be grateful to have you as my brother.
+
+Merry Christmas, and may the Force be with you.`
+  },
+
+  Justin: {
+    password: "FatherBone",
+    message: `What a fucking year you've had.
+
+You bought a house, got married, and continue to raise two absolutely beautiful little girls. It's honestly crazy to sit back and think about how much has changed over the years.
+
+Being able to officiate your wedding was one of the biggest honors of my life. Standing up there in front of everyone and being the person who got to marry my older brother to someone I've considered family for years is something I'll remember for the rest of my life.
+
+Growing up, I've gotten to watch you become the person you are today. Seeing you as a husband and a father makes me incredibly proud to call you my brother. Kiloe and Frankie are so lucky to have you as their dad, and I'm pretty damn lucky to be their uncle.
+
+I hope you take a moment every once in a while to look around at the life you've built. You have a beautiful wife, two amazing daughters, and a home to make memories in. That's something to be incredibly proud of.
+
+I can't wait to see what the future holds for you and your family.
+
+Merry Christmas, Justin. I love you, brother.`
+  },
+
+  Kara: {
+    password: "MammaBear",
+    message: `It's kind of funny that it took you and Justin getting married this year for you to officially become my sister-in-law, considering I've thought of you as my sister since I was about eleven years old.
+
+You've been a part of my life for such a long time that it's hard to remember what our family was like before you came into it. You've gotten to watch me grow from a little kid into the person I am today, and somewhere along the way, you became someone I have an incredible amount of love for.
+
+One of the things I'll always appreciate about you is how happy you make my brother. Watching the two of you grow together, become parents, buy a home, and finally get married has been something really special.
+
+Getting to officiate your wedding meant more to me than I think either of you will ever understand. I got to stand beside two people I love dearly and play a small part in one of the biggest moments of their lives. I'll carry that memory with me forever.
+
+Thank you for loving my brother, for giving me two of the most adorable nieces in the world, and for being the sister you never had any obligation to be.
+
+I hope you know that even if Justin annoys the hell out of me someday, I'm keeping you.
+
+Merry Christmas, Kara. I love you so much.`
+  },
+
+  Kayleen: {
+    password: "JollyDays",
+    message: `I'm really glad you've become a part of our lives. Although I haven't gotten to know you as well as I'd like to yet, I'm looking forward to getting to know you better and making more memories together.
+
+I'm happy that Quin has someone to share his life with, and anyone who willingly puts up with my brother deserves a little recognition.
+
+I know you're interested in going to college, and I genuinely hope you pursue it. Starting college has been one of the most rewarding experiences of my life so far, and I hope you find something that you're passionate about and enjoy just as much. If you ever have questions or need help figuring anything out, I'd be more than happy to help.
+
+I hope this upcoming year brings you plenty of happiness, new experiences, and opportunities to work toward your goals.
+
+I'm glad you're here, and I hope you have an amazing Christmas!`
+  },
+
+  Mom: {
+    password: "LovieDovie",
+    // TODO: Replace this message with Mom's letter.
+    message: `I don't think there will ever be enough words to thank you for everything you've done for me throughout my life.\n\nThe older I get, the more I realize how much you've sacrificed for us and how many things you probably went through that I was too young to understand. Now that I'm getting older and experiencing some of the responsibilities that come with being an adult, I have an entirely different appreciation for everything you've done as a mother.\n\nI know this year hasn't been easy for you. I know there have been times when you've felt overwhelmed, discouraged, and unsure of what the future holds. It hurts me to see you struggle, especially when I wish I could do more to help you. I hope you know that regardless of what happens, you will always have me in your corner.\n\nI wish you could see yourself through my eyes sometimes. I think you'd be a lot less hard on yourself. Your worth isn't determined by your job, how much money you have, or whether everything in your life is going according to plan. You're my mom, and there is absolutely nothing in this world that could ever change how much I love you.\n\nAs I continue through college and work toward the future I've always imagined for myself, I want you to know that you're a huge part of the reason I want to succeed. One of my biggest dreams is to eventually be in a position where I can take care of you the way you've taken care of me for the last nineteen years. I'd love to be able to give you experiences you've always wanted and watch you enjoy life without constantly having to worry about what comes next.\n\nSometimes I miss being a little kid, when my biggest concern around this time of year was what Santa was going to bring me. I never really thought about who was behind all the magic that made Christmas so special. Now that I'm older, I realize just how much of that magic was you.\n\nI hope 2027 brings you a fresh start. I hope you find happiness in places you weren't expecting, discover new opportunities, and begin to see just how much life still has to offer you. You deserve to be happy, Mom. You deserve to wake up excited about tomorrow.\n\nNo matter how old I get, where my career takes me, or how far away I move, I'll always be your little boy. I'll always need my mom, and I hope you know that you can always lean on me, too.\n\nThank you for giving me life, for loving me through every stage of it, and for helping me become the person I am today.\n\nI love you more than I could ever put into words.\n\nMerry Christmas, Mom.`
+  },
+
+  Dad: {
+    password: "UtahUtes",
+    message: `I don't think I say thank you nearly as much as I should.
+
+The older I get, the more I begin to understand just how much you've done for me and our family. When you're a kid, it's easy to take things for granted because you don't really understand what goes into making everything possible. Now that I'm working, going to college, paying bills, and trying to figure out what the hell I'm doing with my life, I'm starting to understand.
+
+Between working a full-time job and doing your reselling, you're almost always working on something. I know how much time and effort that takes, and I want you to know that I notice it.
+
+I especially want to thank you for helping me with my tuition. Being able to go to Montana Tech and pursue something I'm genuinely passionate about means the world to me. You've helped give me the opportunity to build a future for myself, and I hope that someday I'll be in a position where I can return the favor.
+
+With you moving away soon, I've been thinking a lot about how different things are going to be. I've spent so much of my life knowing you were just down the hall or in the other room. It's going to be strange coming home and knowing you're no longer there.
+
+As excited as I am to grow up, become independent, and start building my own life, there's a part of me that wishes things could stay the way they are for just a little longer.
+
+I hope this next chapter of your life brings you happiness. I hope you get to spend more time doing the things you enjoy and a little less time worrying about everyone else. You've spent so much of your life doing things for us, and you deserve to do some things for yourself, too.
+
+One of my biggest goals in life is to become someone you can be proud of. I hope that when I graduate, start my career, and eventually build a family of my own, you'll be able to look at everything I've accomplished and know how much you had to do with it.
+
+No matter where you move or where life takes me, I'll always need my dad.
+
+Thank you for everything. I love you, Dad.
+
+Merry Christmas.`
+  },
+
+  Bill: {
+    password: "ChristmasBell",
+    closing: "Kody",
+    message: `I wanted to take a moment this Christmas to acknowledge the time and effort you've dedicated to taking care of Nicole over the years. I know that being a caregiver comes with a lot of responsibility, and I appreciate the things you've done for her.
+
+I hope you have a wonderful Christmas and that the upcoming year brings you good health, happiness, and some well-deserved time to relax.
+
+Merry Christmas!`
+  },
+
+  Eden: {
+    password: "SweetLovie",
+    // TODO: Replace this message with Eden's letter.
+    message: `My love, you are the best thing I've ever had the privilege of experiencing in my life.\n\nI wish I could go back in time and tell the version of myself who first met you what would eventually become of us. I remember thinking you were genuinely the coolest person ever and how badly I wanted to be your friend. I had absolutely no idea that the girl I was so excited to become friends with would eventually become the girl I wanted to spend the rest of my life with.\n\nLooking back on the beginning of our friendship, I think I had feelings for you a lot earlier than I was willing to admit to myself. I remember when we first started having those really deep conversations and how much I enjoyed getting to know you. There was something about you that made me want to know absolutely everything about you. It took me quite a while to understand what those feelings actually were, and even longer to finally do something about them.\n\nI remember how much it killed me when we first started acknowledging our feelings for each other and decided to put them aside because we knew how much it would hurt Maddy. Having someone I wanted so badly right in front of me and feeling like I couldn't do anything about it was genuinely one of the most frustrating feelings I've ever experienced.\n\nThen came our camping trip.\n\nI don't think I'll ever forget cuddling with you in the back seat of the car and hearing Maddy ask, "Are you two stroking each other off back there?" What a beautifully romantic beginning to our relationship.\n\nDespite all the bullshit that happened on that trip, it will forever be one of the most important trips I've ever taken. That was the trip I realized I was in love with you. I went camping with my friends and came home knowing that I wanted something so much more with my best friend.\n\nI know the circumstances surrounding the beginning of our relationship were far from ideal. The way Maddy treated us, the awkwardness at work, the awkwardness whenever we all hung out, and the resentment that I feel is still there to this day. There were times when I genuinely questioned whether our friendship with her would survive, and honestly, I still question that sometimes. I hate that something that made me so incredibly happy had to come with so much unnecessary guilt and frustration.\n\nBut if I had to go back and experience every single bit of it again to end up where I am with you today, I wouldn't even hesitate.\n\nI think one of the biggest adjustments I've had to make since being with you is learning how to let someone become such a significant part of my life. I've spent practically my entire life being independent. I've always been comfortable doing things on my own, making my own decisions, and figuring things out for myself. Learning how to share so much of my life with another person was honestly really difficult for me at first.\n\nAnd now look at me. I spend one day away from you and suddenly I have absolutely no fucking idea what to do with myself.\n\nIt's funny how the person who was once so comfortable being alone now finds himself wishing you were there for even the most insignificant parts of his day. I'll catch myself doing something completely ordinary and thinking about how much more I'd enjoy it if you were doing it with me.\n\nWe've already made so many memories together that I know I'll be thinking about for the rest of my life. Climbing the train trestle and what we did on top of that tunnel, our trip to Missoula with Ethan and Gavin, and literally every single time we've gone to the movies together. I don't even think you realize how much I love going to the movies with you.\n\nUnfortunately, another memory that seems to have permanently embedded itself into my brain is the time you farted, trapped it in your hand, and put it in my mouth. I think I genuinely would've murdered anyone else who did that to me. The fact that I'm sitting here writing you a love letter after experiencing that should tell you everything you need to know about how much I love you.\n\nI love you so much, my little poodie doodie.\n\nI love your random PEWWWWs and your "God damn shit god damn." I love that little accent you and your family have somehow collectively created. I think it's quite possibly the cutest thing I've ever heard. I love watching you interact with your family and seeing the relationship you have with them. I love all the little pieces of your personality that I never would've gotten to experience had you and I stayed acquaintances.\n\nI could genuinely get lost looking into your eyes. There are times when I'm looking at you and I'm just sitting there wondering how the hell I managed to get someone so beautiful to fall in love with me. I love how soft your skin is, and I know I've probably said this before and it sounds incredibly fucking weird, but I wish someone would invent a blanket that felt exactly like you. Although I suppose I'd still prefer to have the real thing wrapped around me.\n\nThere is something about you that makes me feel so incredibly heard. I feel like I could come to you with the most ridiculous dream in the world and you'd be right there beside me figuring out how I could accomplish it. You've seen so many different sides of me, heard so many of my thoughts, insecurities, ambitions, and probably thousands of completely unnecessary explanations about whatever I'm interested in that particular week, and somehow you still make me feel like everything I have to say matters.\n\nYou understand how badly I want to make something of myself. You know how much I want to accomplish in this lifetime and how difficult it is for me to be satisfied with where I am. But you also recognize when I'm being too hard on myself. You're able to remind me that the things I've already accomplished are worth being proud of, even when I'm too busy thinking about what I need to accomplish next to appreciate them.\n\nI wish I could do something for you that you've done for me so many times. I wish I could give you the opportunity to see yourself through my eyes.\n\nI don't think you give yourself nearly enough credit for the kind of person you are. Sometimes I get the impression that you see yourself as the complete opposite of what I see when I look at you. I watch you put other people before yourself every single day. I watch how much you care about the people around you, how much their feelings affect you, and how much thought you put into things that other people probably wouldn't even think twice about. You do so many selfless things without even realizing you're doing them, and I think that's one of the most beautiful things about you.\n\nI hope someday you learn to love that girl as much as I do. She's pretty fucking incredible.\n\nLately, I've found myself getting so excited about the possibility of getting our own place together. I'm excited to have enough room for all of our shit, to finally bring poor Otto out of hiding, and to have somewhere that belongs to the two of us. I'm excited to come home from work or school and know that you're coming home to the same place. I'm excited to decorate our first Christmas tree together in our own home. I'm even excited to argue with you about where we're going to put things.\n\nI've spent so much of my life being excited about what my future might look like. I've always had these huge plans for myself, and I've spent countless hours thinking about how I'm going to make them happen. But sometime over the last few months, something changed. I started imagining you there with me through all of it. And now, when I think about all the things I want to accomplish, one of the things I'm most excited about is getting to turn around and share those moments with you.\n\nI think one of the scariest things about loving someone as much as I love you is realizing how much it would hurt to lose them. Losing you has become one of my biggest fears. It's a strange feeling for someone who spent so much of his life convincing himself he could do everything on his own.\n\nYou've taught me so much about how to love another person, how to allow myself to be loved, and how much happiness can come from sharing my life with someone. I'm still learning, and I know there are a million things I could do better. I hope I never become so comfortable having you in my life that I forget how badly I once wished I could have something like this with you.\n\nI hope that someday, years from now, we stumble across this website again. Maybe we'll be sitting in a house we own together, maybe we'll be married, maybe we'll have little versions of ourselves running around terrorizing us. Who knows? I hope we read this letter together and laugh at how much has changed since our first Christmas. And I hope that when you finish reading it, I get to look at you and tell you that somehow, after all those years, I love you even more than I did when I wrote it.\n\nIf there's one thing I want you to remember from this ridiculously long letter, it's that I am still that same boy who thought you were the coolest person he'd ever met and wanted so badly to be your friend. I still get excited to see you. I still want to know everything about you. I still want to sit and talk to you for hours about absolutely anything. I still look at you with that same admiration I had for you in the beginning.\n\nExcept now I get to kiss you goodnight.\n\nMerry Christmas, my love. Thank you for making my first Christmas with you something I've been looking forward to for months. I hope it's the first of a lifetime of Christmases together.\n\nI love you the most, Eden. I always will.`
+  }
+};
+
+// app.js creates the greeting and paper before this event reaches the dialog.
+document.querySelector("#letter").addEventListener("submit", () => {
+  const paper = document.querySelector("#letter article");
+  if (paper.hidden) return;
+
+  const name = paper.querySelector("h2").textContent.slice(5, -1);
+  const signature = paper.querySelector("em");
+  signature.style.whiteSpace = "pre-line";
+  signature.textContent = letters[name]?.closing ?? "Love,\nKody";
+});
+</script>
+</body>
+</html>
