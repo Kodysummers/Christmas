@@ -73,7 +73,7 @@ if (!$('#mail')) {
       img.style.objectPosition=(number*37%90)+'% center';
       if(!item.caption && img.parentElement && img.parentElement.classList.contains('card')) img.parentElement.dataset.slot=item.file;
     };
-    img.src='images/'+item.file+'.jpg';
+    img.src=item.file+'.jpg';
     return img;
   }
   const viewer=document.createElement('dialog');
